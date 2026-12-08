@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estás invitado a mi fiesta de graduación - Nathaly Stefany Caballero Ortiz</title>
+
+  <meta property="og:title" content="🎓 Estás invitado a mi fiesta de graduación" />
+  <meta property="og:description" content="Acompaña a Nathaly Stefany Caballero Ortiz a celebrar su graduación de Licenciatura en Enfermería en El Asador, San Miguel." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #072220;
+      --emerald: #0f5c54;
+      --emerald-light: #167a70;
+      --gold: #d4af37;
+      --gold-soft: #f3e3b3;
+      --cream: #fffdf8;
+      --text: #1c2826;
+      --muted: #5a6b68;
+      --border: rgba(212, 175, 55, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(212, 175, 55, 0.22), transparent 45%),
+        radial-gradient(circle at bottom right, rgba(22, 122, 112, 0.45), transparent 50%),
+        linear-gradient(160deg, #051918 0%, #0b3330 50%, #072220 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      overflow-x: hidden;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      background: var(--cream);
+      border-radius: 28px;
+      padding: 34px 24px 28px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(212, 175, 55, 0.4);
+      text-align: center;
+      animation: fadeUp 0.8s ease-out both;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .top-banner {
+      display: inline-block;
+      background: linear-gradient(135deg, #0f5c54, #093b36);
+      color: var(--gold-soft);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      margin-bottom: 18px;
+    }
+
+    .emblem {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fff9e6, #f4e2af);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25);
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.85rem;
+      line-height: 1.2;
+      color: #0b3330;
+      margin-bottom: 10px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px auto 14px;
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      height: 1px;
+      width: 55px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .degree {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--emerald);
+      letter-spacing: 0.03em;
+      margin-bottom: 14px;
+    }
+
+    .message {
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 24px;
+      padding: 0 6px;
+    }
+
+    .details {
+      background: #f5f9f8;
+      border: 1px solid rgba(15, 92, 84, 0.14);
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: left;
+      margin-bottom: 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .detail-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .detail-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #e6f2f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .detail-item strong {
+      display: block;
+      color: #0b3330;
+      font-size: 0.84rem;
+      margin-bottom: 2px;
+    }
+
+    .detail-item span {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.4;
+      display: block;
+    }
+
+    .actions {
+      display: grid;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0f5c54, #167a70);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(15, 92, 84, 0.28);
+    }
+
+    .btn-maps {
+      background: linear-gradient(135deg, #d4af37, #b89124);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(184, 145, 36, 0.28);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: #0b3330;
+      border: 1.5px solid rgba(15, 92, 84, 0.22);
+    }
+
+    .toast {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--emerald);
+      min-height: 20px;
+      font-weight: 600;
+    }
+
+    .footer-note {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: #849491;
+      font-style: italic;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <main class="card">
+    <div class="top-banner">✨ Estás invitado a mi fiesta de graduación ✨</div>
+
+    <div class="emblem">🎓</div>
+
+    <p class="subtitle">Celebramos el gran logro de</p>
+    <h1 id="nombre-graduada">Nathaly Stefany Caballero Ortiz</h1>
+
+    <div class="divider">✦</div>
+
+    <p class="degree">Licenciatura en Enfermería</p>
+
+    <p class="message">
+      Después de tanto esfuerzo, vocación y desvelos, llegó el momento de festejar. ¡Me encantará compartir esta noche tan especial contigo!
+    </p>
+
+    <section class="details">
+      <div class="detail-item">
+        <div class="detail-icon">📅</div>
+        <div>
+          <strong>Fecha y hora</strong>
+          <span id="fecha-hora">Jueves 17 de diciembre • 6:00 PM</span>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <div class="detail-icon">📍</div>
+        <div>
+          <strong>Lugar de la celebración</strong>
+          <span id="lugar">El Asador — 293V+84W, San Miguel</span>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <div class="detail-icon">👔</div>
+        <div>
+          <strong>Código de vestimenta</strong>
+          <span id="vestimenta">Formal / Elegante</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <a id="btn-maps" class="btn btn-maps" href="#" target="_blank" rel="noopener">
+        📍 Ver ubicación en Google Maps
+      </a>
+      <a id="btn-wsp" class="btn btn-primary" href="#" target="_blank" rel="noopener">
+        💬 Confirmar asistencia por WhatsApp
+      </a>
+      <button id="btn-copiar" class="btn btn-secondary" type="button">
+        📋 Copiar dirección
+      </button>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <p class="footer-note">¡Te esperamos para brindar por este triunfo!</p>
+  </main>
+
+  <script>
+    const DATOS = {
+      nombre: "Nathaly Stefany Caballero Ortiz",
+      fechaHora: "Jueves 17 de diciembre • 6:00 PM",
+      lugar: "El Asador — 293V+84W, San Miguel",
+      vestimenta: "Formal / Elegante",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=El+Asador+293V%2B84W+San+Miguel+El+Salvador",
+      telefonoWhatsApp: "50377887207"
+    };
+
+    document.getElementById("nombre-graduada").textContent = DATOS.nombre;
+    document.getElementById("fecha-hora").textContent = DATOS.fechaHora;
+    document.getElementById("lugar").textContent = DATOS.lugar;
+    document.getElementById("vestimenta").textContent = DATOS.vestimenta;
+    document.getElementById("btn-maps").href = DATOS.mapsUrl;
+
+    const textoWsp = encodeURIComponent(
+      `¡Hola! Confirmo mi asistencia a la fiesta de graduación de ${DATOS.nombre} en El Asador (${DATOS.fechaHora}). ¡Ahí nos vemos!`
+    );
+    document.getElementById("btn-wsp").href = `https://wa.me/${DATOS.telefonoWhatsApp}?text=${textoWsp}`;
+
+    document.getElementById("btn-copiar").addEventListener("click", async () => {
+      const toast = document.getElementById("toast");
+      try {
+        await navigator.clipboard.writeText(DATOS.lugar);
+        toast.textContent = "Dirección copiada al portapapeles ✓";
+      } catch {
+        toast.textContent = "No se pudo copiar automáticamente.";
+      }
+    });
+
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const colors = ["#d4af37", "#f3e3b3", "#167a70", "#ffffff"];
+    const pieces = Array.from({ length: 45 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * -canvas.height,
+      size: Math.random() * 6 + 4,
+      speedY: Math.random() * 2 + 1.2,
+      speedX: (Math.random() - 0.5) * 1.2,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: Math.random() * 360
+    }));
+
+    let frames = 0;
+    function drawConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.rot += 3;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      });
+      frames++;
+      if (frames < 220) {
+        requestAnimationFrame(drawConfetti);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+    drawConfetti();
+  </script>
+</body>
+</html>
